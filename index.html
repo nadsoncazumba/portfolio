@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nadson Cazumbá · Portfólio</title>
+<meta name="description" content="Planilhas em Excel, automação com IA, sites e apps simples e vídeos narrados.">
+<meta property="og:title" content="Nadson Cazumbá · Portfólio">
+<meta property="og:description" content="Planilhas em Excel, automação com IA, sites e apps simples e vídeos narrados.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --bg: #F1F5F6;
+  --surface: #FFFFFF;
+  --fg: #13242B;
+  --muted: #56707A;
+  --line: #C9D6DA;
+  --accent: #0B6E78;
+  --tag: #B86E12;
+  --tag-bg: #FBEBD3;
+  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C161B; --surface: #13222A; --fg: #E2ECEF; --muted: #93AAB2;
+    --line: #26404A; --accent: #4FC2C9; --tag: #F0B35B; --tag-bg: #3A2A12;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C161B; --surface: #13222A; --fg: #E2ECEF; --muted: #93AAB2;
+  --line: #26404A; --accent: #4FC2C9; --tag: #F0B35B; --tag-bg: #3A2A12;
+  color-scheme: dark;
+}
+:root[data-lang="pt"] .en, :root[data-lang="en"] .pt { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--body); font-size: 1rem; line-height: 1.6;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px; background-attachment: fixed;
+  background-blend-mode: normal;
+}
+body::after { content: ""; position: fixed; inset: 0; background: var(--bg); opacity: .86; z-index: -1; }
+.wrap {
+  max-width: 980px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 1.5rem 4rem;
+  display: grid; gap: 3.5rem;
+  position: relative; isolation: isolate;
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.sheet-id { font-family: var(--mono); font-size: .75rem; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
+.lang button { font: 500 .8rem var(--mono); border: 0; background: transparent; color: var(--muted); padding: .35rem .8rem; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+
+.hero { display: grid; gap: 1.25rem; }
+.hero h1 {
+  font-family: var(--display); font-stretch: 78%; font-weight: 800;
+  font-size: clamp(2.6rem, 8vw, 5.2rem); line-height: .95; letter-spacing: -.01em; margin: 0;
+  text-wrap: balance;
+}
+.hero h1 span { color: var(--accent); }
+.hero .lede { font-size: clamp(1.05rem, 2.2vw, 1.25rem); max-width: 62ch; margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip { font-family: var(--mono); font-size: .78rem; padding: .25rem .6rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+
+h2 {
+  font-family: var(--display); font-stretch: 85%; font-weight: 700; font-size: 1.6rem; margin: 0 0 1.25rem;
+  display: flex; align-items: baseline; gap: .75rem; text-wrap: balance;
+}
+h2 .code { font-family: var(--mono); font-size: .8rem; font-weight: 500; color: var(--tag); background: var(--tag-bg); padding: .1rem .45rem; border-radius: 3px; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+.service { border-top: 3px solid var(--accent); background: var(--surface); padding: 1rem 1.1rem 1.2rem; display: grid; gap: .4rem; align-content: start; }
+.service h3 { font-family: var(--display); font-stretch: 90%; font-size: 1.1rem; margin: 0; }
+.service p { margin: 0; color: var(--muted); font-size: .93rem; }
+
+.cases { display: grid; gap: 1.5rem; }
+.case { background: var(--surface); border: 1px solid var(--line); padding: 1.4rem; display: grid; gap: 1rem; min-width: 0; }
+.case-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: baseline; }
+.case h3 { font-family: var(--display); font-stretch: 85%; font-weight: 700; font-size: 1.35rem; margin: 0; text-wrap: balance; }
+.case .kind { font-family: var(--mono); font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.case > p { margin: 0; max-width: 70ch; }
+
+.flow { display: grid; grid-template-columns: 1fr auto 1.3fr auto 1fr; gap: .5rem; align-items: stretch; }
+.node { border: 1.5px solid var(--fg); border-radius: 6px; padding: .7rem .8rem; display: grid; gap: .3rem; align-content: start; min-width: 0; }
+.node.proc { border-color: var(--accent); border-width: 2px; }
+.node .tagline { font-family: var(--mono); font-size: .7rem; color: var(--tag); letter-spacing: .08em; text-transform: uppercase; }
+.node ul { margin: 0; padding-left: 1rem; font-size: .88rem; }
+.node li + li { margin-top: .15rem; }
+.arrow { align-self: center; font-family: var(--mono); color: var(--accent); font-size: 1.2rem; }
+.stack { display: flex; flex-wrap: wrap; gap: .4rem; }
+.stack span { font-family: var(--mono); font-size: .74rem; color: var(--muted); border: 1px dashed var(--line); padding: .1rem .45rem; border-radius: 3px; }
+
+.shot { margin: 0; display: grid; gap: .4rem; }
+.shot img { display: block; width: 100%; height: auto; max-width: 100%; border: 1px solid var(--line); border-radius: 6px; }
+.shot.tall img { max-width: 520px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; align-items: start; }
+.gallery .shot { min-width: 0; }
+.shot figcaption { font-family: var(--mono); font-size: .74rem; color: var(--muted); }
+@media (max-width: 720px) {
+  .flow { grid-template-columns: 1fr; }
+  .arrow { justify-self: center; transform: rotate(90deg); }
+}
+
+.bg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+.bg-grid h3 { font-family: var(--mono); font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 .5rem; font-weight: 500; }
+.bg-grid ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .45rem; }
+.bg-grid li strong { font-weight: 600; }
+.bg-grid li small { display: block; color: var(--muted); font-size: .85rem; }
+
+.contact { background: var(--fg); color: var(--bg); padding: 1.6rem; display: grid; gap: .8rem; }
+.contact h2 { color: var(--bg); margin: 0; }
+.contact p { margin: 0; max-width: 60ch; }
+.contact a { color: var(--bg); font-weight: 600; }
+.contact .row { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; font-family: var(--mono); font-size: .9rem; }
+.contact button { font: 500 .78rem var(--mono); background: transparent; color: var(--bg); border: 1px solid currentColor; border-radius: 4px; padding: .25rem .6rem; cursor: pointer; }
+.foot { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .case { transition: border-color .2s; }
+  .case:hover { border-color: var(--accent); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="sheet-id">Folha de projeto · NSC-2026 · rev. 2</div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" id="btn-pt" data-set="pt" aria-pressed="true">PT</button>
+      <button type="button" id="btn-en" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Nadson Cazumbá<br><span class="pt">dados, processos e IA</span><span class="en">data, processes and AI</span></h1>
+    <p class="lede pt">Formado em Engenharia Química e estudante de Ciências Contábeis. Transformo planilhas e rotinas manuais em painéis de Excel, automações com IA e apps simples para equipes pequenas.</p>
+    <p class="lede en">Chemical Engineering graduate, now studying Accounting. I turn spreadsheets and manual routines into Excel dashboards, AI automations and simple apps for small teams.</p>
+    <div class="chips">
+      <span class="chip">Excel</span><span class="chip">Lean Six Sigma GB</span>
+      <span class="chip">React + Supabase</span><span class="chip pt">Agentes de IA</span><span class="chip en">AI agents</span>
+      <span class="chip">PT · EN · ES</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-serv">
+    <h2 id="h-serv"><span class="code">S-01</span><span class="pt">O que eu faço</span><span class="en">What I do</span></h2>
+    <div class="services">
+      <div class="service">
+        <h3 class="pt">Planilhas e painéis em Excel</h3><h3 class="en">Excel spreadsheets and dashboards</h3>
+        <p class="pt">Organizo os dados, corrijo fórmulas e monto um painel com os números que você precisa acompanhar.</p>
+        <p class="en">I clean up your data, fix formulas and build a dashboard with the numbers you need to follow.</p>
+      </div>
+      <div class="service">
+        <h3 class="pt">Vídeos curtos narrados</h3><h3 class="en">Short narrated videos</h3>
+        <p class="pt">Vídeos para redes sociais com narração, animação e legenda, a partir do seu texto ou assunto.</p>
+        <p class="en">Social media videos with voice-over, animation and captions, based on your script or topic.</p>
+      </div>
+      <div class="service">
+        <h3 class="pt">Automação de tarefas com IA</h3><h3 class="en">Task automation with AI</h3>
+        <p class="pt">Leitura de documentos, junção de dados e relatórios que saem prontos no dia combinado, com a sua aprovação onde importa.</p>
+        <p class="en">Document reading, data consolidation and reports delivered on schedule, with your approval where it matters.</p>
+      </div>
+      <div class="service">
+        <h3 class="pt">Sites e apps simples</h3><h3 class="en">Simple websites and apps</h3>
+        <p class="pt">Páginas e aplicativos para celular, para controlar prazos, reservas ou cadastros de uma equipe pequena.</p>
+        <p class="en">Web pages and mobile apps to track deadlines, bookings or records for a small team.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-cases">
+    <h2 id="h-cases"><span class="code">S-02</span><span class="pt">Projetos</span><span class="en">Projects</span></h2>
+    <div class="cases">
+
+      <article class="case">
+        <div class="case-head">
+          <h3>Life Planner</h3>
+          <span class="kind pt">App web · 5 agentes</span><span class="kind en">Web app · 5 agents</span>
+        </div>
+        <p class="pt">Um hub pessoal que junta trabalho, cursos, idiomas, leitura e treino. Cada frente tem um agente com sua própria tela, e o hub consolida tudo em dois e-mails por semana: o que esperar na segunda e o que foi feito no domingo.</p>
+        <p class="en">A personal hub that brings together work, courses, languages, reading and training. Each area has an agent with its own screen, and the hub consolidates everything into two weekly emails: what to expect on Monday and what got done on Sunday.</p>
+        <div class="flow">
+          <div class="node"><span class="tagline pt">Entrada</span><span class="tagline en">Input</span>
+            <ul class="pt"><li>Prazos e etapas</li><li>Progresso de cursos</li><li>Treinos e leituras</li></ul>
+            <ul class="en"><li>Deadlines and stages</li><li>Course progress</li><li>Workouts and reading</li></ul></div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="node proc"><span class="tagline pt">Processo</span><span class="tagline en">Process</span>
+            <ul class="pt"><li>Cada agente gera um resumo padronizado</li><li>Acesso restrito só de leitura para a IA</li><li>Funciona offline e no celular (PWA)</li></ul>
+            <ul class="en"><li>Each agent writes a standard summary</li><li>Read-only restricted access for the AI</li><li>Works offline and on mobile (PWA)</li></ul></div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="node"><span class="tagline pt">Saída</span><span class="tagline en">Output</span>
+            <ul class="pt"><li>Tela "o que fazer hoje"</li><li>Kanban e calendário</li><li>E-mails de previsão e resultado</li></ul>
+            <ul class="en"><li>"What to do today" view</li><li>Kanban and calendar</li><li>Forecast and results emails</li></ul></div>
+        </div>
+        <figure class="shot wide">
+          <img src="img-lifeplanner.jpg" width="1280" height="860" loading="lazy" alt="Tela inicial do Life Planner com hábitos da semana, frase do dia, progresso e pomodoro">
+          <figcaption class="pt">Tela inicial, aqui com dados de teste.</figcaption>
+          <figcaption class="en">Home screen, shown with test data.</figcaption>
+        </figure>
+        <div class="gallery">
+          <figure class="shot"><img src="img-lp-trabalho.jpg" width="780" height="250" loading="lazy" alt="Página do agente de Trabalho com lançamento rápido e prazos dos próximos 7 dias"><figcaption class="pt">Trabalho: prazos de hoje e dos próximos 7 dias</figcaption><figcaption class="en">Work: today's and next 7 days' deadlines</figcaption></figure>
+          <figure class="shot"><img src="img-lp-cursos.jpg" width="780" height="330" loading="lazy" alt="Página do agente de Cursos com os estudos do dia e minutos planejados"><figcaption class="pt">Cursos: estudos do dia e minutos planejados</figcaption><figcaption class="en">Courses: today's study plan in minutes</figcaption></figure>
+          <figure class="shot"><img src="img-lp-idiomas.jpg" width="780" height="390" loading="lazy" alt="Página do agente de Idiomas com o rodízio de idiomas do dia"><figcaption class="pt">Idiomas: rodízio do dia</figcaption><figcaption class="en">Languages: daily rotation</figcaption></figure>
+          <figure class="shot"><img src="img-lp-fisico.jpg" width="800" height="380" loading="lazy" alt="Página do agente Físico, caderno de treino com abas Semana, Dieta e Relatório"><figcaption class="pt">Físico: caderno de treino publicado toda segunda</figcaption><figcaption class="en">Fitness: training log published every Monday</figcaption></figure>
+          <figure class="shot"><img src="img-lp-literario.jpg" width="800" height="341" loading="lazy" alt="Página do Agente Literário com meta de páginas por semana e livros em leitura"><figcaption class="pt">Literário: meta de páginas e acervo</figcaption><figcaption class="en">Reading: weekly page goal and library</figcaption></figure>
+        </div>
+        <div class="stack"><span>React</span><span>TypeScript</span><span>Supabase</span><span>Vitest</span><span>Netlify</span><span>Claude</span></div>
+      </article>
+
+      <article class="case">
+        <div class="case-head">
+          <h3 class="pt">Tábua de marés automática</h3><h3 class="en">Automated tide chart</h3>
+          <span class="kind pt">Agente de conteúdo · semanal</span><span class="kind en">Content agent · weekly</span>
+        </div>
+        <p class="pt">Para um imóvel de temporada em Guarajuba (BA). Toda semana o agente confere feriados, busca as marés, gera a arte para feed e stories com IA, confere cada horário na imagem e envia para aprovação. Nada é publicado sem o dono aprovar.</p>
+        <p class="en">For a vacation rental in Guarajuba, Brazil. Every week the agent checks holidays, fetches the tides, creates the feed and stories artwork with AI, verifies every time printed on the image and sends it for approval. Nothing is posted without the owner's approval.</p>
+        <div class="flow">
+          <div class="node"><span class="tagline pt">Entrada</span><span class="tagline en">Input</span>
+            <ul class="pt"><li>Tábua de marés oficial</li><li>Calendário de feriados</li><li>Rodízio de temas visuais</li></ul>
+            <ul class="en"><li>Official tide tables</li><li>Holiday calendar</li><li>Rotating visual themes</li></ul></div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="node proc"><span class="tagline pt">Processo</span><span class="tagline en">Process</span>
+            <ul class="pt"><li>Planeja o período (fim de semana ou feriado)</li><li>Gera a arte e a narração com IA</li><li>Confere os dados na imagem antes de enviar</li></ul>
+            <ul class="en"><li>Plans the period (weekend or holiday)</li><li>Generates artwork and voice-over with AI</li><li>Checks the data on the image before sending</li></ul></div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="node"><span class="tagline pt">Saída</span><span class="tagline en">Output</span>
+            <ul class="pt"><li>Arte 4:5 e 9:16</li><li>Vídeo narrado para stories</li><li>E-mail para aprovação</li></ul>
+            <ul class="en"><li>4:5 and 9:16 artwork</li><li>Narrated stories video</li><li>Approval email</li></ul></div>
+        </div>
+        <figure class="shot tall">
+          <img src="img-mares.jpg" width="720" height="687" loading="lazy" alt="Arte gerada com a tábua de marés de sábado e domingo, horários e alturas em painéis sobre o mar">
+          <figcaption class="pt">Arte de feed gerada para o fim de semana de 28 e 29/11/2026.</figcaption>
+          <figcaption class="en">Feed artwork generated for the weekend of Nov 28–29, 2026.</figcaption>
+        </figure>
+        <div class="stack"><span>Claude</span><span>Image AI</span><span>TTS</span><span>ffmpeg</span><span>Gmail</span></div>
+      </article>
+
+      <article class="case">
+        <div class="case-head">
+          <h3 class="pt">Radar de preços de temporada</h3><h3 class="en">Vacation rental price radar</h3>
+          <span class="kind pt">Análise de mercado · semanal</span><span class="kind en">Market analysis · weekly</span>
+        </div>
+        <p class="pt">Toda segunda o agente coleta preços de concorrentes no Airbnb e no Booking em dois cenários de hóspedes, para o próximo fim de semana e as próximas datas comemorativas, e mostra onde o imóvel está em relação à mediana.</p>
+        <p class="en">Every Monday the agent collects competitor prices on Airbnb and Booking for two guest scenarios, for the next weekend and the upcoming holidays, and shows where the property sits against the median.</p>
+        <div class="flow">
+          <div class="node"><span class="tagline pt">Entrada</span><span class="tagline en">Input</span>
+            <ul class="pt"><li>Anúncios públicos</li><li>2 e 4 hóspedes</li><li>Datas comemorativas</li></ul>
+            <ul class="en"><li>Public listings</li><li>2 and 4 guests</li><li>Upcoming holidays</li></ul></div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="node proc"><span class="tagline pt">Processo</span><span class="tagline en">Process</span>
+            <ul class="pt"><li>Filtra concorrentes comparáveis</li><li>Calcula medianas e faixa do meio</li><li>Guarda o histórico semana a semana</li></ul>
+            <ul class="en"><li>Filters comparable competitors</li><li>Computes medians and middle range</li><li>Keeps a week-by-week history</li></ul></div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="node"><span class="tagline pt">Saída</span><span class="tagline en">Output</span>
+            <ul class="pt"><li>Painel com histórico</li><li>% acima ou abaixo da mediana</li><li>Relatório por e-mail</li></ul>
+            <ul class="en"><li>Dashboard with history</li><li>% above or below median</li><li>Email report</li></ul></div>
+        </div>
+        <div class="stack"><span>Claude</span><span>Web data</span><span>Dashboard</span><span>Gmail</span></div>
+      </article>
+
+      <article class="case">
+        <div class="case-head">
+          <h3 class="pt">Controle de prestação de contas de ONGs</h3><h3 class="en">Nonprofit grant reporting tracker</h3>
+          <span class="kind pt">Contabilidade · 3º setor</span><span class="kind en">Accounting · nonprofits</span>
+        </div>
+        <p class="pt">Agente que acompanha a prestação de contas e a contabilidade de várias organizações: prazos, etapas, documentos recebidos e documentos com ressalva. Lida com períodos variáveis, que dependem de quando o recurso chega.</p>
+        <p class="en">An agent that tracks grant reporting and bookkeeping for several organizations: deadlines, stages, received documents and documents flagged for correction. It handles variable reporting periods that depend on when funds arrive.</p>
+        <div class="flow">
+          <div class="node"><span class="tagline pt">Entrada</span><span class="tagline en">Input</span>
+            <ul class="pt"><li>Lançamentos por entidade</li><li>Documentos mensais</li><li>Prazos dos financiadores</li></ul>
+            <ul class="en"><li>Engagements per organization</li><li>Monthly documents</li><li>Funder deadlines</li></ul></div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="node proc"><span class="tagline pt">Processo</span><span class="tagline en">Process</span>
+            <ul class="pt"><li>Etapas com semáforo de prazo</li><li>Registro de pendências e ressalvas</li><li>Resumo semanal para o hub</li></ul>
+            <ul class="en"><li>Stages with deadline status</li><li>Open items and flagged documents</li><li>Weekly summary to the hub</li></ul></div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="node"><span class="tagline pt">Saída</span><span class="tagline en">Output</span>
+            <ul class="pt"><li>Prazos dos próximos 7 dias</li><li>Alertas de atraso</li><li>Visão por instituição</li></ul>
+            <ul class="en"><li>Next 7 days deadlines</li><li>Overdue alerts</li><li>View per organization</li></ul></div>
+        </div>
+        <div class="stack"><span>Claude</span><span>Supabase</span><span>Excel</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section aria-labelledby="h-bg">
+    <h2 id="h-bg"><span class="code">S-03</span><span class="pt">Formação</span><span class="en">Background</span></h2>
+    <div class="bg-grid">
+      <div>
+        <h3 class="pt">Formação</h3><h3 class="en">Education</h3>
+        <ul>
+          <li><strong class="pt">Engenharia Química</strong><strong class="en">Chemical Engineering</strong><small>UNIFACS · 2022</small></li>
+          <li><strong class="pt">Ciências Contábeis</strong><strong class="en">Accounting</strong><small class="pt">Fundação Visconde de Cairu · em andamento</small><small class="en">Fundação Visconde de Cairu · in progress</small></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="pt">Certificações e cursos</h3><h3 class="en">Certifications and courses</h3>
+        <ul>
+          <li><strong>Lean Six Sigma Green Belt</strong><small>Voitto</small></li>
+          <li><strong>Microsoft Power BI Data Analyst</strong><small class="pt">Curso em andamento</small><small class="en">Course in progress</small></li>
+          <li><strong>Design Thinking</strong></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="pt">Experiência</h3><h3 class="en">Experience</h3>
+        <ul>
+          <li><strong class="pt">Contabilidade de ONGs</strong><strong class="en">Nonprofit accounting</strong><small class="pt">Escrituração, prestação de contas e rotinas fiscais, desde 2024</small><small class="en">Bookkeeping, grant reporting and tax routines, since 2024</small></li>
+          <li><strong class="pt">P&amp;D</strong><strong class="en">R&amp;D</strong><small class="pt">Desenvolvimento de produtos em engenharia e inovação</small><small class="en">Product development in engineering and innovation</small></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact"><span class="pt">Vamos conversar</span><span class="en">Let's talk</span></h2>
+    <p class="pt">Disponível para projetos remotos à noite e nos fins de semana (horário de Brasília). Atendo em português, inglês e espanhol.</p>
+    <p class="en">Available for remote projects in the evenings and on weekends (Brasília time, UTC-3). I work in Portuguese, English and Spanish.</p>
+    <p class="pt">Para contratar ou tirar dúvidas, fale comigo pela plataforma em que você encontrou este link.</p>
+    <p class="en">To hire me or ask a question, message me on the platform where you found this link.</p>
+  </section>
+
+  <p class="foot pt">Salvador, Bahia, Brasil · atualizado em dezembro de 2026</p>
+  <p class="foot en">Salvador, Bahia, Brazil · updated December 2026</p>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  function setLang(l) {
+    root.setAttribute('data-lang', l);
+    root.lang = l === 'en' ? 'en' : 'pt-BR';
+    document.getElementById('btn-pt').setAttribute('aria-pressed', String(l === 'pt'));
+    document.getElementById('btn-en').setAttribute('aria-pressed', String(l === 'en'));
+  }
+  var start = location.hash === '#en' ? 'en' : 'pt';
+  if (!location.hash) { try { var s = localStorage.getItem('lang'); if (s === 'en' || s === 'pt') start = s; } catch (e) {} }
+  setLang(start);
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var l = b.getAttribute('data-set'); setLang(l);
+      try { localStorage.setItem('lang', l); } catch (e) {}
+      try { history.replaceState(null, '', l === 'en' ? '#en' : '#pt'); } catch (e) {}
+    });
+  });
+  window.addEventListener('hashchange', function () { if (location.hash === '#en' || location.hash === '#pt') setLang(location.hash.slice(1)); });
+})();
+</script>
+</body>
+</html>
